@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net" modified="2026-01-01T00:00:00.000Z" agent="ai-pm-delivery-kit" version="24.0.0" type="device">
+  <diagram id="swimlane-template" name="Cross-Functional AI Flow">
+    <mxGraphModel dx="1100" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="827" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="pool-1" value="AI Product Delivery Swimlane (Template)" style="swimlane;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=0;startSize=30;horizontalStack=0;fillColor=#F8FAFC;strokeColor=#475569;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="1040" height="520" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-user" value="Requester" style="swimlane;startSize=28;horizontal=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool-1">
+          <mxGeometry x="30" y="0" width="1010" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="u-submit" value="1. Submit Task &amp; Inputs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F1F5F9;strokeColor=#334155;" vertex="1" parent="lane-user">
+          <mxGeometry x="60" y="35" width="160" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="u-confirm" value="5. Confirm Action / Review Diff" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF9C3;strokeColor=#CA8A04;" vertex="1" parent="lane-user">
+          <mxGeometry x="650" y="35" width="180" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-agent" value="Agent Layer" style="swimlane;startSize=28;horizontal=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool-1">
+          <mxGeometry x="30" y="130" width="1010" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-parse" value="2. Extract Structured Params" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;" vertex="1" parent="lane-agent">
+          <mxGeometry x="230" y="35" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a-explain" value="4. Format Summary &amp; Next Step" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;" vertex="1" parent="lane-agent">
+          <mxGeometry x="450" y="35" width="170" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-core" value="Deterministic Core" style="swimlane;startSize=28;horizontal=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool-1">
+          <mxGeometry x="30" y="260" width="1010" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-validate" value="3. Validate Schema, Math &amp; Auth" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;" vertex="1" parent="lane-core">
+          <mxGeometry x="230" y="35" width="190" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="c-exec" value="6. Execute Idempotent Write" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;" vertex="1" parent="lane-core">
+          <mxGeometry x="650" y="35" width="180" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="lane-ops" value="Audit &amp; Fallback" style="swimlane;startSize=28;horizontal=0;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontStyle=1;" vertex="1" parent="pool-1">
+          <mxGeometry x="30" y="390" width="1010" height="130" as="geometry"/>
+        </mxCell>
+        <mxCell id="o-escalate" value="Fallback: Log Error &amp; Route to Human Queue" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;" vertex="1" parent="lane-ops">
+          <mxGeometry x="440" y="35" width="230" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="pool-1" source="u-submit" target="a-parse" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="pool-1" source="a-parse" target="c-validate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="Pass" edge="1" parent="pool-1" source="c-validate" target="a-explain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="Fail / Timeout" edge="1" parent="pool-1" source="c-validate" target="o-escalate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#DC2626;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="pool-1" source="a-explain" target="u-confirm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="Approved" edge="1" parent="pool-1" source="u-confirm" target="c-exec" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

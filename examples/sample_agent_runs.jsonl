@@ -1,0 +1,10 @@
+{"run_id": "run-001", "task_type": "prd_critique", "passed": true, "latency_ms": 1420, "cost_usd": 0.018, "scores": {"accuracy": 5, "completeness": 5, "clarity": 4, "actionability": 5, "conciseness": 4}}
+{"run_id": "run-002", "task_type": "order_reconcile", "passed": true, "latency_ms": 980, "cost_usd": 0.012, "scores": {"accuracy": 5, "completeness": 5, "clarity": 5, "actionability": 5, "conciseness": 5}}
+{"run_id": "run-003", "task_type": "ticket_triage", "passed": true, "latency_ms": 1150, "cost_usd": 0.014, "scores": {"accuracy": 4, "completeness": 5, "clarity": 5, "actionability": 4, "conciseness": 5}}
+{"run_id": "run-004", "task_type": "swimlane_gen", "passed": true, "latency_ms": 2110, "cost_usd": 0.025, "scores": {"accuracy": 5, "completeness": 4, "clarity": 5, "actionability": 5, "conciseness": 4}}
+{"run_id": "run-005", "task_type": "prd_critique", "passed": false, "latency_ms": 3480, "cost_usd": 0.041, "scores": {"accuracy": 3, "completeness": 2, "clarity": 4, "actionability": 3, "conciseness": 3}}
+{"run_id": "run-006", "task_type": "order_reconcile", "passed": true, "latency_ms": 890, "cost_usd": 0.011, "scores": {"accuracy": 5, "completeness": 5, "clarity": 5, "actionability": 5, "conciseness": 5}}
+{"run_id": "run-007", "task_type": "release_guard", "passed": true, "latency_ms": 760, "cost_usd": 0.009, "scores": {"accuracy": 5, "completeness": 5, "clarity": 4, "actionability": 5, "conciseness": 5}}
+{"run_id": "run-008", "task_type": "ticket_triage", "passed": true, "latency_ms": 1340, "cost_usd": 0.016, "scores": {"accuracy": 4, "completeness": 4, "clarity": 5, "actionability": 4, "conciseness": 4}}
+{"run_id": "run-009", "task_type": "swimlane_gen", "passed": true, "latency_ms": 2450, "cost_usd": 0.029, "scores": {"accuracy": 5, "completeness": 5, "clarity": 4, "actionability": 4, "conciseness": 4}}
+{"run_id": "run-010", "task_type": "release_guard", "passed": true, "latency_ms": 840, "cost_usd": 0.010, "scores": {"accuracy": 5, "completeness": 5, "clarity": 5, "actionability": 5, "conciseness": 5}}

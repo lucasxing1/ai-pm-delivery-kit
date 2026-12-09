@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Validate cross-agent skills
+        run: python3 tools/validate_skills.py --root .
+
+      - name: Run privacy and secret guard
+        run: python3 tools/privacy_guard.py --root . --format text
+
+      - name: Check installer script syntax
+        run: bash -n scripts/install_skills.sh
+
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Smoke test CLI operators on synthetic examples
+        run: |
+          python3 tools/reconcile_orders.py \
+            --po examples/sample_po.csv \
+            --reservation examples/sample_reservation.csv \
+            --format markdown
+          python3 tools/eval_agent_runs.py \
+            --input examples/sample_agent_runs.jsonl \
+            --min-pass-rate 0.80 \
+            --max-p95-ms 3500 \
+            --max-avg-cost 0.05 \
+            --format markdown
