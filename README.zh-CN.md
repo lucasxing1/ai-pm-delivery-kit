@@ -2,15 +2,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-11%20unittest-22C55E.svg)](tests/test_tools.py)
+[![Tests](https://img.shields.io/badge/Tests-21%20unittest-22C55E.svg)](tests/)
 [![Skills](https://img.shields.io/badge/Cross--Agent%20Skills-5%20Included-16A34A.svg)](#skills-矩阵)
 [![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20Stdlib-0EA5E9.svg)](#确定性-cli-工具集)
 
-**面向 Coding Agent 的可执行 AI 产品经理技能包、确定性 CLI 工具与发布门禁。**
+**把 Agent 需求拆成可执行任务，验证完成质量，检查发布内容。**
 
 > [English README (README.md)](README.md) · 配套方法论：[AI-Agent-Product-Handbook](https://github.com/lucasxing1/AI-Agent-Product-Handbook)
 
-多数 AI PM 仓库只停留在静态 Prompt 片段。`ai-pm-delivery-kit` 将**渐进式披露的跨 Agent Skills**（`SKILL.md` + 按需加载的 `references/` 与模板）、**零外部依赖的 Python 3 确定性执行工具**以及 **CI 自动化发布门禁**结合在一起，确保编码 Agent 不在金额计算上产生幻觉、不遗漏异常分支、也不泄露隐私与敏感信息。
+5 个技能配套 4 个 Python 标准库工具。建议先用 [Agent 评测表](skills/agent-eval-scorecard/SKILL.md) 检查任务通过率、成本和延迟。仓库提供可选的 [CI 模板](templates/github-actions-ci.yml)，下方命令可直接在本地执行。对外发布前还需要人工复核。
 
 ---
 
@@ -69,6 +69,8 @@ python3 -m unittest discover -s tests -v
 ### 1. 确定性订单对账 (`tools/reconcile_orders.py`)
 
 使用 `decimal.Decimal`（杜绝浮点精度误差）比对采购单（PO）与供应商预留单（Reservation），完成 SKU 匹配、字段差异定位、单边缺失识别以及双表独立的 `qty * unit_price == line_total` 复核。
+
+任一文件中出现重复 SKU 时，报告保留全部明细并标记 `DUPLICATE_SKU`，总额和差额都留待复核。将[合成供货单](examples/duplicate_reservation.csv)的两行交换顺序，配合[示例采购单](examples/duplicate_po.csv)可以验证结果不变。数量与单价最多支持六位小数，行总额精确到分，数值绝对值须小于 10¹²。
 
 ```bash
 python3 tools/reconcile_orders.py \

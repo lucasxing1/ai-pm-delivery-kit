@@ -2,15 +2,15 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-3776AB.svg)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/Tests-11%20unittest-22C55E.svg)](tests/test_tools.py)
+[![Tests](https://img.shields.io/badge/Tests-21%20unittest-22C55E.svg)](tests/)
 [![Skills](https://img.shields.io/badge/Cross--Agent%20Skills-5%20Included-16A34A.svg)](#skills-matrix)
-[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20Stdlib-0EA5E9.svg)](#deterministic-cli-operators)
+[![Zero Dependencies](https://img.shields.io/badge/Dependencies-Zero%20Stdlib-0EA5E9.svg)](#runnable-cli-tools--expected-output)
 
-**Executable AI PM Skills, Deterministic CLI Operators & Release Gates for Coding Agents.**
+**Build an agent, test its behavior, and review what it can publish.**
 
 > [中文文档 (README.zh-CN.md)](README.zh-CN.md) · Companion Methodology: [AI-Agent-Product-Handbook](https://github.com/lucasxing1/AI-Agent-Product-Handbook)
 
-Most AI PM toolkits stop at static prompt snippets. `ai-pm-delivery-kit` pairs **progressive-disclosure cross-agent skills** (`SKILL.md` + on-demand `references/` & templates) with **zero-dependency Python 3 deterministic operators** and **CI-ready release gates**—so coding agents never hallucinate arithmetic, skip failure paths, or leak sensitive data.
+Five skills pair practical review instructions with four standard-library Python tools. Start with the [agent scorecard](skills/agent-eval-scorecard/SKILL.md) to evaluate task success, cost and latency. A [CI template](templates/github-actions-ci.yml) is included for adaptation. The checks below run locally and still require a human review before publication.
 
 ---
 
@@ -69,6 +69,8 @@ All 4 operators under [`tools/`](tools/) run on **Python 3 standard library only
 ### 1. Deterministic Order Reconciliation (`tools/reconcile_orders.py`)
 
 Reconciles a Purchase Order CSV against a supplier Reservation CSV using `decimal.Decimal` (zero binary-float drift), checking SKU matches, field diffs, single-sided rows, and independent `qty * unit_price == line_total` math on both sheets.
+
+If either source repeats a SKU, the report preserves all lines for review, returns `DUPLICATE_SKU` and withholds both totals and the variance. Reverse the rows in [this synthetic supplier file](examples/duplicate_reservation.csv) to reproduce the same decision. Use [this PO](examples/duplicate_po.csv) as the other input. Quantities and prices support up to six decimal places. Line totals must resolve to cents. Absolute numeric values must be below 10¹².
 
 ```bash
 python3 tools/reconcile_orders.py \

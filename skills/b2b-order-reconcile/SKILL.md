@@ -29,7 +29,8 @@ python3 tools/reconcile_orders.py \
 
 | Discrepancy Status | Severity | Required Action |
 |---|---|---|
-| `MATCHED` | None | Ready for settlement batch |
+| `DUPLICATE_SKU` | High | Keep every row. Confirm split lines or voids before calculating totals. |
+| `MATCHED` | None | Row checks passed. Review the entire report before any downstream action. |
 | `ARITHMETIC_ERROR` | High | Block auto-approval; return corrected `qty * unit_price` to sheet owner |
 | `QTY_MISMATCH` | Medium | Confirm partial shipment or backorder split with supplier |
 | `PRICE_MISMATCH` | High | Freeze PO line; escalate to procurement contract owner |
